@@ -1,0 +1,5 @@
+User-agent: *
+# 검토용: 구글이 읽을 수는 있지만, 모든 페이지에 noindex 표시가 있어 검색 결과에는 나오지 않음
+Allow: /
+
+Sitemap: https://chaeeun1995.github.io/Tongin-hnc-B/sitemap.xml

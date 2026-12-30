@@ -1,0 +1,202 @@
+/* 통인에이치앤씨 — B안 호텔 시그니처
+   기본 디자인(style.css) 위에 덮어쓰는 파일입니다. 내용·이미지·구성은 A안과 같습니다.
+   흰색 + 딥 차콜 대비, 제목은 명조(Noto Serif KR)·영문은 Cormorant Garamond,
+   주황은 가는 선과 숫자에만, 각진 모서리. 공식 로고는 흰 바탕 위에만 놓습니다. */
+:root{
+  --orange:#EA5405;        /* 로고 주황 (선·숫자) */
+  --orange-btn:#C94A05;    /* 흰 바탕 위 주황 글자 (대비 4.7:1) */
+  --orange-dark:#F07A35;   /* 어두운 바탕 위 주황 (대비 6:1 이상) */
+  --orange-soft:#FBF4EE;
+  --ink:#14181F;           /* 딥 차콜 */
+  --sub:#5B5F66;
+  --bg:#FFFFFF;
+  --sand:#F4F3F1;          /* 밝은 회색 구역 */
+  --line:#E3E3E1;
+  --radius:0px;
+  --serif:"Noto Serif KR","Apple Myungjo",serif;
+  --display:"Cormorant Garamond","Noto Serif KR",serif;
+}
+:focus-visible{border-radius:0}
+
+/* ---------- 제목 글꼴 ---------- */
+.h-sec,.page-hero h1,.cta-band h2,.f-top h2,.partner h3,.sub-block h3,.faq-cat,.news-body h2,.doc-body h2,
+.feat h3,.intro h2,.contact-box h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+.h-sec{font-size:clamp(28px,3.2vw,40px);line-height:1.4}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;font-weight:700;color:var(--orange-btn)}
+.eyebrow::before{content:"";width:36px;height:1px;background:currentColor;flex:none}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head.center .eyebrow::after{content:"";width:36px;height:1px;background:currentColor;flex:none}
+
+/* ---------- 버튼: 각진 차콜, 주황은 쓰지 않음 ---------- */
+.btn{border-radius:0;background:var(--ink);letter-spacing:.06em;font-weight:600;min-height:52px;padding:0 30px}
+.btn:hover{background:#000}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:var(--sand)}
+.btn.small{min-height:44px;padding:0 20px}
+
+/* ---------- 헤더: 흰 바탕 (로고는 흰 바탕 위에만) ---------- */
+.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.gnb>ul>li>a,.gnb>ul>li>button{font-weight:500;position:relative}
+.gnb>ul>li>a::after,.gnb>ul>li>button::after{content:"";position:absolute;left:13px;right:13px;bottom:22px;height:1px;background:var(--orange);transform:scaleX(0);transition:transform .25s}
+.gnb>ul>li>a:hover::after,.gnb>ul>li>button:hover::after,.gnb>ul>li>a[aria-current="page"]::after{transform:scaleX(1)}
+.gnb>ul>li>a:hover,.gnb>ul>li>button:hover,.gnb [aria-current="page"]{color:var(--ink)}
+.sub{border-radius:0;border:1px solid var(--line);border-top:2px solid var(--ink);box-shadow:0 16px 36px rgba(20,24,31,.10)}
+.sub a{border-radius:0}
+.sub a:hover{background:var(--sand);color:var(--ink)}
+.sub a[aria-current="page"]{color:var(--orange-btn)}
+.header-tel{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:.02em}
+.mnav{background:#fff}
+.mnav>ul>li{border-bottom-color:var(--line)}
+.mnav>ul>li>a,.mnav>ul>li>button{font-family:var(--serif);font-weight:600}
+
+/* ---------- 메인 히어로: 큰 사진 + 어두운 막 + 흰 글씨 ---------- */
+.hero{position:relative;display:flex;align-items:center;grid-template-columns:none;min-height:min(calc(100vh - var(--header-h)),820px);background:var(--ink);overflow:hidden}
+.hero-img{position:absolute;inset:0;border-radius:0;min-height:0}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,24,31,.86) 0%,rgba(20,24,31,.62) 45%,rgba(20,24,31,.22) 100%)}
+.hero-copy{position:relative;z-index:1;color:#fff;width:100%;max-width:calc(var(--wrap) + 48px);margin:0 auto;padding:96px 24px}
+.hero .eyebrow{color:var(--orange-dark)}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(60px,8vw,118px);line-height:.98;letter-spacing:-.01em}
+.hero h1 span{color:#fff;font-style:italic;font-weight:500}
+.hero-desc{color:rgba(255,255,255,.86);border-left:1px solid var(--orange-dark);padding-left:20px}
+.hero .btn{background:#fff;color:var(--ink)}
+.hero .btn:hover{background:var(--sand)}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.hero .btn.ghost:hover{background:#fff;color:var(--ink)}
+.hero .play{background:#fff}
+.hero .play::after{border-left-color:var(--ink)}
+.hero .btn.ghost:hover .play{background:var(--ink)}
+.hero .btn.ghost:hover .play::after{border-left-color:#fff}
+
+/* ---------- 구역 ---------- */
+.section.white{background:#fff}
+.section.sand{background:var(--sand)}
+
+/* ---------- 특징: 가는 선 + 큰 숫자 ---------- */
+.feats{gap:0;border-top:1px solid var(--ink)}
+.feat,.section.white .feat{background:transparent;border-radius:0;padding:36px 28px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feats .feat:last-child{border-right:0}
+.feat .num{width:auto;height:auto;background:none;border-radius:0;font-family:var(--display);font-size:44px;font-weight:600;line-height:1;color:var(--orange)}
+.feat h3{font-size:19px;margin:20px 0 10px}
+
+/* ---------- 서비스 카드 ---------- */
+.svc-card .ph{border-radius:0}
+.svc-card .t{font-family:var(--serif);font-weight:600;padding-top:14px;border-top:1px solid var(--ink)}
+.svc-card .t::after{content:"";width:22px;height:1px;background:var(--orange)}
+.svc-card:hover .t::after{width:34px;transform:none;transition:width .25s}
+
+/* ---------- 파트너: 차콜 블록 ---------- */
+.partner{background:var(--ink);color:#fff;border-radius:0}
+.partner .tag{color:var(--orange-dark)}
+.partner h3{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:.04em}
+.partner p{color:#C5C8CD}
+.partner .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.7);align-self:flex-start}
+.partner .btn:hover{background:#fff;color:var(--ink)}
+
+/* ---------- 소식 ---------- */
+.news-card .ph{border-radius:0}
+.news-card h3{font-family:var(--serif);font-weight:600}
+.news-cat{letter-spacing:.12em}
+.news-tabs{gap:0;border-bottom:1px solid var(--line)}
+.news-tabs a{border:0;border-radius:0;background:transparent;height:52px;padding:0 20px;font-weight:500;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
+.news-tabs a:hover{color:var(--ink);border-bottom-color:var(--line)}
+.news-tabs a[aria-current="page"]{background:transparent;color:var(--ink);font-weight:700;border-bottom-color:var(--orange)}
+.news-tabs a[aria-current="page"] .n{color:var(--orange-btn)}
+.ph-empty{font-family:var(--display);font-size:18px;color:#B8BBC0}
+.news-body figure img{border-radius:0}
+.empty{border-radius:0;border-style:solid}
+
+/* ---------- 서브 페이지 머리: 차콜 ---------- */
+.page-hero{background-color:var(--ink)}
+.page-hero::before{background:linear-gradient(180deg,rgba(20,24,31,.35) 0%,rgba(20,24,31,.82) 100%)}
+.page-hero h1{font-weight:600}
+.page-hero .wrap::after{content:"";display:block;width:56px;height:1px;background:var(--orange-dark);margin-top:26px}
+.page-hero.plain{background:var(--ink);color:#fff}
+
+/* ---------- 서비스 상세 ---------- */
+.intro .ph{border-radius:0;position:relative;overflow:visible;isolation:isolate}
+.intro .ph::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--orange);z-index:-1}
+.intro .ph img{position:relative}
+.checks li,.section.white .checks li{background:#fff;border-radius:0;border:1px solid var(--line)}
+.section.sand .checks li{background:#fff}
+.checks li::before{background:none;border:1px solid var(--orange);border-radius:0;width:20px;height:20px}
+.checks li::after{border-color:var(--orange-btn)}
+.steps li,.section.white .steps li{background:transparent;border-radius:0;border-top:1px solid var(--ink);padding:24px 4px 8px}
+.steps li::before{font-family:var(--display);font-size:46px;font-weight:600;color:var(--orange)}
+.flow li{border-radius:0;border:1px solid var(--line);background:#fff}
+.info-table{border-radius:0;border-top:1px solid var(--ink)}
+.info-table th{background:var(--sand)}
+.sub-block{border-radius:0;border:1px solid var(--line)}
+.sub-block .ph img{border-radius:0}
+.sub-block dt{color:var(--orange-btn);letter-spacing:.04em}
+.gallery img{border-radius:0}
+.tags li{border-radius:0}
+.notice{border-radius:0;background:var(--orange-soft);border-left:2px solid var(--orange);color:#4a2a14}
+
+/* ---------- 상담 띠 ---------- */
+.cta-band{border-radius:0;position:relative}
+.cta-band::before{content:"";position:absolute;left:56px;top:0;width:56px;height:2px;background:var(--orange-dark)}
+.cta-band p,.cta-band .sub-tel{color:#C5C8CD}
+.cta-band .tel{font-family:var(--display);font-size:34px;font-weight:600;letter-spacing:.02em}
+.cta-band .btn{background:#fff;color:var(--ink)}
+.cta-band .btn:hover{background:var(--sand)}
+.cta-band .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.cta-band .btn.ghost:hover{background:#fff;color:var(--ink)}
+.more-svc a{border-radius:0}
+.more-svc a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ---------- 자주하는 질문: 줄 목록 ---------- */
+.faq-list{gap:0;border-top:1px solid var(--ink)}
+.faq-list details{background:transparent;border-radius:0;border-bottom:1px solid var(--line);padding:0 4px}
+.faq-list summary::before{font-family:var(--display);font-size:22px;font-weight:600;color:var(--orange)}
+.faq-list summary::after{font-weight:300}
+
+/* ---------- 폼 ---------- */
+.form input[type=text],.form input[type=tel],.form input[type=date],.form select,.form textarea{border-radius:0}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(234,84,5,.16)}
+.agree input{accent-color:var(--ink)}
+.agree-detail{border-radius:0;background:var(--sand)}
+.contact-box{border-radius:0;border:1px solid var(--line)}
+.doc-body{border-radius:0;border:1px solid var(--line)}
+.todo{border-radius:0}
+
+/* ---------- 하단 상담 영역 ---------- */
+.f-cta{background:var(--sand)}
+.f-contact .tel{font-family:var(--display);font-size:32px;font-weight:600;letter-spacing:.02em}
+
+/* ---------- 푸터: 딥 차콜 (로고는 흰 판 위에) ---------- */
+.site-footer{--f-text:#E8E9EB;--f-link:#A9ADB4;--f-muted:#8C9199;--f-line:#2A303A;background:var(--ink);border-top:0}
+.f-logo{background:#fff;padding:12px 16px}
+.f-logo img{height:42px}
+.f-reach a{color:#fff}
+.f-col h2{color:#fff;font-family:var(--serif);font-weight:600;letter-spacing:.02em}
+.f-col a:hover,.f-col a:focus-visible{color:var(--orange-dark)}
+.f-col b{color:#fff}
+.f-sns a{border-radius:0}
+.f-sns .mail{background:#2A303A}
+.site-footer :focus-visible{outline-color:var(--orange-dark)}
+
+/* ---------- 모바일 하단 버튼·안내 띠 ---------- */
+.share-bar{background:#000;letter-spacing:.04em}
+@media (max-width:1024px){
+  .hero{display:flex;min-height:640px}
+  .hero-img{position:absolute;inset:0;min-height:0;border-radius:0}
+  .hero-copy{padding:80px 24px}
+  .hero-img::after{background:linear-gradient(180deg,rgba(20,24,31,.55) 0%,rgba(20,24,31,.85) 100%)}
+  .feats .feat:nth-child(2n){border-right:0}
+  .intro .ph::after{inset:12px -12px -12px 12px}
+}
+@media (max-width:640px){
+  .hero{min-height:560px}
+  .hero-copy{padding:64px 24px}
+  .feat,.section.white .feat{border-right:0}
+  .cta-band::before{left:28px}
+  .intro .ph::after{display:none}
+  .callbar a:first-child{background:var(--ink)}
+}
+
+/* 다듬기: 영문 글꼴 숫자를 반듯한 숫자로, 서브 머리 사진 위 글자 대비 강화 */
+.hero h1,.header-tel,.feat .num,.steps li::before,.cta-band .tel,.f-contact .tel,.partner h3,.faq-list summary::before,.ph-empty{font-variant-numeric:lining-nums}
+.page-hero::before{background:linear-gradient(180deg,rgba(20,24,31,.5) 0%,rgba(20,24,31,.86) 100%)}
+.partner h3{line-height:1.2}
